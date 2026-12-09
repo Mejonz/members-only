@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1><%= title %></h1>
+    <% if (data === null) { %>
+        <form action="/sign-up" method="POST">
+            <label for="firstName">First Name: </label>
+            <input type="text" name="firstName">
+            <label for="lastName">Last Name: </label>
+            <input type="text" name="lastName">
+            <label for="username">Username: </label>
+            <input type="text" name="username">
+            <label for="pw">Password: </label>
+            <input type="password" name="pw">
+            <label for="cfmPw">Confirm password: </label>
+            <input type="password" name="cfmPw">
+            <button type="submit">Sign me up!</button>
+        </form>
+    <% }  else { %>    
+    <form action="/sign-up" method="POST">
+        <label for="firstName">First Name: </label>
+        <input type="text" name="firstName" value="<%= data.firstName %>">
+        <label for="lastName">Last Name: </label>
+        <input type="text" name="lastName" value="<%= data.lastName %>">
+        <label for="username">Username: </label>
+        <input type="text" name="username" value="<%= data.username %>">
+        <label for="pw">Password: </label>
+        <input type="password" name="pw">
+        <label for="cfmPw">Confirm password: </label>
+        <input type="password" name="cfmPw">
+        <button type="submit">Sign me up!</button>
+    </form>
+    <% } %>
+    <%- include("errors.ejs") %>
+</body>
+</html>

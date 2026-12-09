@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1>Members only messageboard</h1>
+    <h2><%= title %></h2>
+    <form action="/" method="POST">
+        <label for="username">Username: </label>
+        <input type="text" name="username">
+        <label for="password">Password: </label>
+        <input type="password" name="password">
+        <button type="submit">Sign In</button>
+    </form>
+    <ul>
+        <% rows.forEach((row) => { %>
+            <li>
+                <p><%= row.text %></p>
+                <p>Anonymous</p>
+            </li>
+        <% }) %>
+    </ul>
+    <div>
+        <h3>Sign up to view more messages!</h3>
+        <a href="/sign-up">Sign Up!</a>
+    </div>
+    
+</body>
+</html>

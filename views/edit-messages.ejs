@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1><%= title %></h1>
+    <%- include("navbar.ejs") %>
+    <h2>Messages</h2>
+    <% if (user.is_admin === false) { %>
+        <p>Please enter secret password to get admin privileges!</p>
+        <form action="/edit-messages" method="POST">
+            <label for="adminPw">Password: </label>
+            <input type="password" name="adminPw">
+            <button type="submit">Submit!</button>
+        </form>
+    <% }
+    else { %>
+        <ul>
+            <% rows.forEach((row) => { %>
+                <li>
+                    <p><%= row.id %></p>
+                    <p><%= row.text %></p>
+                    <p><%= row.username %></p>
+                    <form action="/delete" method="POST">
+                        <input type="hidden" name="id" value="<%= row.id %>"> 
+                        <button type="submit">Delete Message!</button>
+                    </form>
+                </li>
+            <% }) %>
+        </ul>
+            
+    <% } %>
+</body>
+</html>

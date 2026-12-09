@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+</head>
+<body>
+    <h1>Welcome <%= user.username %></h1>
+    <%- include("navbar.ejs") %>
+    <% if (rows.length === 0) { %>
+        <h2>No messages</h2>
+    <% } 
+    else { %>
+        <h2>Messages</h2>
+        <% if (user.is_member === true) { %>
+            <ul>
+                <% rows.forEach((row) => { %>
+                    <p><%= row.text %></p>
+                    <p><%= row.time %></p>
+                    <p><%= row.username %></p>
+                <% }) %>
+            </ul>
+        <% }
+        else { %>
+            <ul>
+                <% rows.forEach((row) => { %>
+                    <p><%= row.text %></p>
+                    <p><%= row.time %></p>
+                    <p>Anonymous</p>
+                <% }) %>
+            </ul>
+        <% } %> 
+    <% } %>
+</body>
+</html>

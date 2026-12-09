@@ -1,0 +1,35 @@
+DB SCHEMA
+
+USERS TABLE
+id(PK)(FK)
+firstname
+lastname
+username
+password
+is_member
+is_admin
+
+MESSAGES TABLE
+id(PK)
+text
+timestamp
+userId
+
+CREATE TABLE SQL commands
+
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    firstname VARCHAR (100),
+    lastname VARCHAR (100),
+    username VARCHAR (50),
+    password VARCHAR (100),
+    is_member BOOLEAN DEFAULT FALSE,
+    is_admin BOOLEAN DEFAULT FALSE
+);
+
+CREATE TABLE IF NOT EXISTS messages (
+    id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+    text TEXT,
+    time TIMESTAMPTZ,
+    user_id INTEGER REFERENCES users(id)
+);
