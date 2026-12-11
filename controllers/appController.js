@@ -14,6 +14,7 @@ const validateSignUp = [
             if (rows.length > 0) {
                 throw new Error('Username already used');
             }
+            return true;
         }),
     body("pw").trim()
         .notEmpty().withMessage("password required"),
