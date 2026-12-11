@@ -10,8 +10,11 @@ const validateSignUp = [
     body("username").trim()
         .notEmpty().withMessage("Username required")
         .custom(async (value) => {
-            const { rows } = await pool.query("SELECT username from users WHERE LOWER(username) = LOWER($1)", [value])
-        }).withMessage("Username already used"),
+            const { rows } = await pool.query("SELECT username from users WHERE LOWER(username) = LOWER($1)", [value]);
+            if (rows.length > 0) {
+                throw new Error('Username already used');
+            }
+        }),
     body("pw").trim()
         .notEmpty().withMessage("password required"),
     body("cfmPw").trim()
